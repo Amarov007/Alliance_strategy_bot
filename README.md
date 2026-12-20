@@ -1,44 +1,78 @@
-# Alliance-strategy
+# Alliance Strategy Bot
 
-منصة تحليل كمي متكاملة لتوصيات الذهب (`XAU/USD`) والعملات الرقمية وعملات ميم شبكة **Solana**، مبنية بواجهة عربية `RTL` تدعم الوضعين الليلي والنهاري وتعمل كتطبيق ويب مستقل وتطبيق مصغّر داخل تيليغرام (`Telegram Mini App`).
+Automated trading signal platform focused on **Gold (XAU/USD)**, crypto, and **Solana meme coins**.
 
-## المعمارية التقنية
+Built as a full-stack web app + Telegram Mini App with Arabic RTL interface, dark/light mode, authentication, subscriptions, and real-time signals.
 
-- **الواجهة الأمامية**: React 19 + TypeScript + Vite + Tailwind CSS v4.
-- **الخادم الخلفي**: Express + TypeScript (`tsx`) مع قاعدة بيانات `node:sqlite` دائمة في `DATA_DIR/deposits.db`.
-- **المصادقة والأدوار والأموال**: الخادم هو المرجع الوحيد للهوية، كلمات المرور (`scrypt`)، الجلسات الموقعة (`HMAC-SHA256` مع `token_version`)، صلاحيات الإدارة، الأرصدة، طلبات الإيداع الفريدة (`deposit-intent`)، والاشتراكات (`subscriptions`).
-- **قسم عملات الميم (Solana Meme Coins)**:
-  - وكيل خادم مخبّأ (`/api/memes/trending`، تخزين مؤقت 45 ثانية مع تقييد معدل الطلبات) لجلب أزواج Solana المباشرة من DexScreener.
-  - درجة مخاطرة شفافة `0–100` (`Low` / `Medium` / `High` / `Extreme`) مبنية على عمق السيولة، نسبة السيولة للقيمة السوقية، عمر التوكن، عدم توازن الشراء/البيع، طفرة الحجم، وفحوصات بيانات العقد المتاحة.
-  - إشارات تداول محفوظة في SQLite (`meme_signals`) وسجل أداء فعلي، مع تأخير وتعتيم للمستخدم المجاني وإتاحة فورية لمشتركي VIP، وقائمة مراقبة شخصية مرتبطة بإشعارات بوت تيليغرام.
-- **إخلاء مسؤولية الروابط الخارجية**: أزرار `Trade on Pump.fun` توجه إلى رابط الإحالة الخاص بالمنصة (`https://pump.fun/u/AMAROV0077`) مع وسم `rel="noopener noreferrer sponsored"` وإفصاح واضح بجانب الرابط.
+---
 
-## متطلبات التشغيل
+## Overview (EN)
 
-- **Node.js**: `>= 22.13.0` (مطلوب لتشغيل `node:sqlite` المدمجة).
+- **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4
+- **Backend**: Express + TypeScript (`tsx`) with persistent SQLite (`node:sqlite`)
+- **Auth & Billing**: Server-side sessions (HMAC-SHA256), roles, balances, deposit intents, and subscriptions
+- **Meme Coins (Solana)**: Cached DexScreener proxy, risk scoring (0–100), personal watchlists, Telegram notifications
+- **Telegram**: Fully integrated Mini App + bot notifications
 
-## إعداد البيئة والتشغيل المحلي
+> **Disclaimer**: All signals and analysis are for educational/informational purposes only and do not constitute financial advice. Crypto and meme coin trading involves high risk of capital loss.
 
-1. انسخ ملف البيئة النموذجي:
-   ```bash
-   cp .env.example .env
-   ```
-2. عيّن المتغيرات الأساسية في `.env`:
-   - `SESSION_SECRET`: مفتاح سري طويل وعشوائي لتوقيع جلسات المصادقة.
-   - `ADMIN_EMAILS`: بريد المشرف (أو قائمة مفصولة بفواصل).
-   - `ADMIN_PASSWORD`: كلمة مرور المشرف الأولية (8 أحرف على الأقل) عند التهيئة الأولى.
-   - `DATA_DIR`: مسار مجلد قاعدة البيانات الدائمة (الافتراضي `./data`).
-   - `BSC_MIN_CONFIRMATIONS`: الحد الأدنى لتأكيدات شبكة BSC قبل قبول الإيداع (الافتراضي `12`).
-   - `TELEGRAM_BOT_TOKEN` و `TELEGRAM_BOT_USERNAME` و `TELEGRAM_WEBHOOK_SECRET` (إلزامي في الإنتاج).
-3. تثبيت الاعتماديات وتشغيل المنصة:
-   ```bash
-   npm install
-   npm run dev
-   ```
-4. البناء والتشغيل للإنتاج:
-   ```bash
-   npm run build
-   npm start
-   ```
+---
 
-> **تنبيه مخاطر**: جميع التحليلات والإشارات لأغراض معلوماتية وتعليمية ولا تُعد نصيحة مالية. تداول العملات الرقمية وعملات الميم ينطوي على مخاطر مرتفعة قد تصل إلى خسارة كامل رأس المال.
+## نظرة عامة (AR)
+
+منصة تحليل كمي متكاملة لتوصيات الذهب (`XAU/USD`) والعملات الرقمية وعملات ميم شبكة **Solana**.
+
+- واجهة عربية كاملة `RTL` مع وضع ليلي/نهاري
+- تعمل كتطبيق ويب مستقل + تطبيق مصغّر داخل تيليغرام
+- نظام مصادقة وصلاحيات واشتراكات وأرصدة كامل من جانب الخادم
+- قسم مخصص لعملات الميم مع درجة مخاطرة شفافة وإشارات محفوظة
+
+---
+
+## Requirements
+
+- **Node.js** `>= 22.13.0` (required for built-in `node:sqlite`)
+
+## Quick Start
+
+```bash
+# 1. Clone & install
+git clone https://github.com/Amarov007/Alliance_strategy_bot.git
+cd Alliance_strategy_bot
+npm install
+
+# 2. Environment
+cp .env.example .env
+# Edit .env and set at least:
+# SESSION_SECRET, ADMIN_EMAILS, ADMIN_PASSWORD, DATA_DIR
+
+# 3. Run
+npm run dev
+```
+
+### Production
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## Key Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `SESSION_SECRET` | Long random secret for signing sessions |
+| `ADMIN_EMAILS` | Admin email(s), comma-separated |
+| `ADMIN_PASSWORD` | Initial admin password (≥ 8 chars) |
+| `DATA_DIR` | Persistent data folder (default `./data`) |
+| `TELEGRAM_BOT_TOKEN` | Required in production |
+| `TELEGRAM_BOT_USERNAME` | Bot username |
+| `TELEGRAM_WEBHOOK_SECRET` | Webhook security |
+
+---
+
+## License
+
+Private / All rights reserved.
